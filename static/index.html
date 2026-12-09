@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kaagaz: free PDF tools</title>
+  <meta name="description" content="Free, open-source PDF tools: merge, split, compress, convert, edit, sign, OCR, invoices and more. No sign-up, no watermarks.">
+  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/img/icon-192.png">
+  <link rel="stylesheet" href="/static/css/app.css">
+  <script>
+    (function () { try { var t = localStorage.getItem('kaagaz.theme'); if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; } catch (e) {} })();
+  </script>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="#/" aria-label="Kaagaz home"><span class="logo"></span><span>Kaagaz<small>Free PDF tools</small></span></a>
+      <div class="spacer"></div>
+      <a class="support-btn" id="supportBtn" href="#/support" hidden aria-label="Support Kaagaz"></a>
+      <button class="icon-btn" id="themeBtn" aria-label="Switch dark mode"></button>
+      <a class="icon-btn" id="ghBtn" href="https://github.com/Manishmaurya-ds/kaagaz" target="_blank" rel="noopener" aria-label="Source code on GitHub"></a>
+    </div>
+  </header>
+  <main id="app" aria-live="polite"></main>
+  <footer>
+    <span id="fairUse" hidden></span>
+    Kaagaz is free and open source (MIT). Files are deleted automatically after 1 hour.<br>
+    Made in India with <span aria-label="love">♥</span> · <a href="#/" >All tools</a><span id="supportLink" hidden> · <a href="#/support">Support Kaagaz</a></span><br>
+    Developed by <b>Manish Kumar Maurya</b>
+  </footer>
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

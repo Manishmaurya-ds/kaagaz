@@ -1,0 +1,18 @@
+# Caddy fetches and renews a free HTTPS certificate for your domain automatically.
+{$DOMAIN} {
+	encode gzip
+	request_body {
+		max_size {$MAX_UPLOAD_MB}MB
+	}
+	reverse_proxy kaagaz:8080 {
+		transport http {
+			read_timeout 15m
+			write_timeout 15m
+		}
+	}
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+}

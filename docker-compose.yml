@@ -1,0 +1,48 @@
+# Kaagaz. Settings come from the .env file next to this one (copy .env.example to .env).
+#   Just the app on port 8080:     docker compose up -d --build
+#   With HTTPS for your domain:    docker compose --profile https up -d --build
+services:
+  kaagaz:
+    build: .
+    image: kaagaz
+    restart: unless-stopped
+    ports:
+      - "${APP_BIND:-0.0.0.0}:${APP_PORT:-8080}:8080"
+    environment:
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-200}
+      FILE_TTL_MINUTES: ${FILE_TTL_MINUTES:-60}
+      LIBREOFFICE_JOBS: ${LIBREOFFICE_JOBS:-2}
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-15}
+      RATE_LIMIT_PER_HOUR: ${RATE_LIMIT_PER_HOUR:-150}
+      UPLOADS_PER_HOUR: ${UPLOADS_PER_HOUR:-400}
+      MAX_JOBS: ${MAX_JOBS:-2}
+      LIMIT_NOTE: ${LIMIT_NOTE:-}
+      BEHIND_PROXY: ${BEHIND_PROXY:-0}
+      SITE_GITHUB: ${SITE_GITHUB:-}
+      DONATE_UPI: ${DONATE_UPI:-}
+      DONATE_NAME: ${DONATE_NAME:-Kaagaz}
+      DONATE_MESSAGE: ${DONATE_MESSAGE:-}
+      DONATE_LINKS: ${DONATE_LINKS:-}
+    tmpfs:
+      - /tmp:size=4g
+
+  # Caddy gets a free HTTPS certificate for DOMAIN automatically and forwards visitors to Kaagaz.
+  caddy:
+    image: caddy:2
+    profiles: ["https"]
+    restart: unless-stopped
+    depends_on: [kaagaz]
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-200}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

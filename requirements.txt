@@ -1,0 +1,25 @@
+# Web server
+flask>=3.0
+gunicorn>=22.0
+# PDF engines
+pypdf>=5.0
+pikepdf>=9.0
+pypdfium2>=4.30
+reportlab>=4.2
+pdfplumber>=0.11
+img2pdf>=0.5
+# Images, OCR, scanning
+pillow>=10.4
+pillow-heif>=0.18
+pytesseract>=0.3.10
+opencv-python-headless>=4.10
+numpy>=1.26
+# Office formats
+python-docx>=1.1
+python-pptx>=1.0
+openpyxl>=3.1
+# Web pages, markdown, XML, signatures
+playwright>=1.45
+markdown>=3.6
+lxml>=5.2
+cryptography>=42.0
