@@ -14,7 +14,7 @@ CGST/SGST/IGST and amount in words (lakh/crore), UPI payment QR codes, Aadhaar m
 ## Run it in 1 minute (Docker)
 
 ```bash
-git clone https://github.com/<Manishmaurya-ds>/kaagaz.git
+git clone https://github.com/Manishmaurya-ds/kaagaz.git
 cd kaagaz
 docker compose up -d --build
 ```
